@@ -1,0 +1,15 @@
+[Unit]
+Description=dlHook - Download Folder Auto-Organizer
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m dlhook
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

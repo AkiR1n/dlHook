@@ -1,0 +1,73 @@
+# dlHook -- 下载文件夹自动整理配置
+# 将此文件复制到 ~/.config/dlhook/config.yaml 后编辑
+
+watch:
+  directory: ~/Downloads       # 监控目录
+  recursive: false             # 是否递归子目录
+  debounce_seconds: 3          # 防抖时间（秒）
+
+ignore:
+  # 临时文件后缀，这些文件不会被处理
+  suffixes:
+    - .part
+    - .crdownload
+    - .aria2
+    - .tmp
+    - .partial
+    - .!ut
+    - .bc!
+  # 是否忽略隐藏文件（以 . 开头）
+  dotfiles: true
+  # 额外忽略的 glob 模式
+  patterns: []
+
+# 分类规则，按顺序匹配，首次命中即停止
+rules:
+  - name: 光盘镜像
+    extensions: [iso, img, dmg, vhd, vmdk, qcow2]
+    target: DiskImage
+
+  - name: 可执行文件
+    extensions: [exe, msi, msix, appx, appimage, deb, rpm, pkg.tar.zst]
+    target: Executable
+
+  - name: 文档
+    extensions: [docx, doc, pdf, xlsx, xls, pptx, ppt, odt, ods, xmind, md, txt, csv]
+    target: Document
+
+  - name: 图片
+    extensions: [jpg, jpeg, png, gif, bmp, webp, svg, tiff, ico, heic, avif]
+    target: Picture
+
+  - name: 压缩包
+    extensions: [zip, rar, 7z, tar, gz, xz, bz2, zst, lz4, lzma]
+    target: Archive
+
+  - name: 视频
+    extensions: [mp4, mkv, avi, mov, webm, flv, wmv, m4v]
+    target: Video
+
+  - name: 音频
+    extensions: [mp3, flac, wav, ogg, aac, opus, wma, m4a]
+    target: Audio
+
+  - name: 种子
+    extensions: [torrent]
+    target: Torrent
+
+  - name: 脚本
+    extensions: [sh, bash, fish, zsh, py, rb, pl, lua, js, ts]
+    target: Script
+
+# 目标文件已存在时的处理: rename（加 _1,_2）| overwrite（覆盖）| skip（跳过）
+on_conflict: rename
+
+# 是否自动创建目标子目录
+create_targets: true
+
+# 日志
+log:
+  file: ~/.local/share/dlhook/dlhook.log
+  level: info                # debug, info, warning, error
+  max_size_mb: 10            # 单文件最大 10MB
+  backup_count: 3            # 保留 3 个旧日志
