@@ -24,15 +24,15 @@ ignore:
 # 分类规则，按顺序匹配，首次命中即停止
 rules:
   - name: 光盘镜像
-    extensions: [iso, img, dmg, vhd, vmdk, qcow2]
+    extensions: [iso, img, dmg, vhd, vmdk, qcow2, bin]
     target: DiskImage
 
   - name: 可执行文件
-    extensions: [exe, msi, msix, appx, appimage, deb, rpm, pkg.tar.zst]
+    extensions: [exe, msi, msix, appx, appimage, deb, rpm, pkg.tar.zst, vsix]
     target: Executable
 
   - name: 文档
-    extensions: [docx, doc, pdf, xlsx, xls, pptx, ppt, odt, ods, xmind, md, txt, csv]
+    extensions: [docx, doc, pdf, xlsx, xls, pptx, ppt, odt, ods, xmind, md, txt, csv, html, json, conf, lcf, epro, epro2]
     target: Document
 
   - name: 图片
@@ -40,7 +40,7 @@ rules:
     target: Picture
 
   - name: 压缩包
-    extensions: [zip, rar, 7z, tar, gz, xz, bz2, zst, lz4, lzma]
+    extensions: [zip, rar, 7z, tar, gz, xz, bz2, zst, lz4, lzma, cab]
     target: Archive
 
   - name: 视频
@@ -56,7 +56,7 @@ rules:
     target: Torrent
 
   - name: 脚本
-    extensions: [sh, bash, fish, zsh, py, rb, pl, lua, js, ts]
+    extensions: [sh, bash, fish, zsh, py, rb, pl, lua, js, ts, cmd]
     target: Script
 
 # 目标文件已存在时的处理: rename（加 _1,_2）| overwrite（覆盖）| skip（跳过）
