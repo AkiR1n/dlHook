@@ -19,6 +19,9 @@ def main() -> None:
     parser.add_argument(
         "--dry-run", action="store_true", help="试运行模式，只记日志不移动文件"
     )
+    parser.add_argument(
+        "--scan", action="store_true", help="扫描并整理目录中已有文件"
+    )
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -62,15 +65,20 @@ def main() -> None:
     if args.dry_run:
         import dlhook.mover as mover
 
-        orig_move = mover.move_file
-
         def dry_move(src, rule, cfg):
-            from pathlib import Path
             dest_dir = src.parent / rule.target
             dest = dest_dir / src.name
             root_logger.info("DRY-RUN 将移动: %s -> %s/", src.name, rule.target)
             return dest
         mover.move_file = dry_move
+
+    # 扫描模式
+    if args.scan:
+        from dlhook.scan import scan_directory
+        processed, skipped = scan_directory(config)
+        if not processed and not skipped:
+            print(f"目录 {config.watch_dir} 中没有可处理的文件")
+        return
 
     # 启动 watcher
     from dlhook.watcher import DebounceWatcher
