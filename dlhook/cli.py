@@ -74,10 +74,15 @@ def main() -> None:
 
     # 扫描模式
     if args.scan:
+        console = logging.StreamHandler(sys.stderr)
+        console.setFormatter(logging.Formatter("[%(levelname)s] %(message)s"))
+        root_logger.addHandler(console)
         from dlhook.scan import scan_directory
         processed, skipped = scan_directory(config)
         if not processed and not skipped:
             print(f"目录 {config.watch_dir} 中没有可处理的文件")
+        else:
+            print(f"扫描完成: 已处理 {processed} 个, 跳过 {skipped} 个")
         return
 
     # 启动 watcher
